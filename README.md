@@ -92,3 +92,48 @@ python pathfinding_agent.py
 - `progree-task3/results.csv`: results of all tests
 - `progree-task3/path_visualization.png`: Dijkstra vs A* paths
 - `progree-task3/comparison.png`: expanded nodes chart
+
+
+
+
+
+---
+
+## Task 4: Computer Vision Object Detector and Frame-By-Frame Segmenter Pipeline
+
+A video processing pipeline built with **OpenCV** and **YOLOv8** that extracts shapes and detects objects frame by frame.
+
+### Pipeline
+1. Gaussian blur (5x5)
+2. Adaptive threshold
+3. Contours filtered by pixel area (500 to 50000)
+4. YOLOv8n object detection
+5. Overlay of shape count, class counts and FPS on each frame
+
+### Results (test video: 375 frames)
+
+| Measure | Value |
+|---|---|
+| Average FPS | 3.41 |
+| Segmentation time per frame | 30.45 ms |
+| YOLO time per frame | 277.85 ms |
+| Shapes per frame | 19.92 |
+| Detections per frame | 3.22 |
+
+### Findings
+- YOLO took about 90% of the processing time per frame, because it ran on the CPU.
+- The small YOLOv8n model made mistakes on a cluttered desk. For example, the laptop was often labelled as a "book".
+
+### Performance Graph
+![Performance graph](progree-task4/metrics.png)
+
+### How to run
+```
+pip install opencv-python ultralytics matplotlib numpy
+python cv_pipeline.py --source video.mp4 --show
+```
+
+### Files
+- `progree-task4/cv_pipeline.py`: full code
+- `progree-task4/metrics.csv`: per-frame metrics
+- `progree-task4/metrics.png`: FPS and time graph
