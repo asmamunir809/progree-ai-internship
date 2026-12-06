@@ -39,3 +39,56 @@ python sentiment_classifier.py
 ### Files
 - `sentiment_classifier.py`: full code
 - `confusion_matrix.png`: confusion matrix of the results
+
+
+
+
+
+
+
+
+---
+
+## Task 3: Heuristic Graph Pathfinding Agent Search Engine
+
+A pathfinding agent that finds the shortest path through grid mazes using **Dijkstra's algorithm** and **A\* Search** (Manhattan heuristic), and compares them.
+
+### Setup
+- Grid sizes: 10x10, 30x30, 50x50, 100x100
+- Obstacle densities: 10%, 20%, 30%
+- Movement: 4 directions, start at top-left, goal at bottom-right
+- Metrics: steps, expanded nodes, runtime (ms)
+
+### Key Results
+
+| Grid | Obstacles | Algorithm | Steps | Expanded nodes | Runtime (ms) |
+|---|---|---|---|---|---|
+| 100x100 | 30% | Dijkstra | 204 | 6874 | 190.56 |
+| 100x100 | 30% | A* | 204 | 2439 | 66.95 |
+| 50x50 | 30% | Dijkstra | 106 | 1599 | 99.93 |
+| 50x50 | 30% | A* | 106 | 585 | 58.80 |
+
+Full results for all 12 tests are in `progree-task3/results.csv`.
+
+### Findings
+- Both algorithms found paths of the same length, so both are optimal.
+- A* expanded fewer nodes in every test, about 65% fewer on the 100x100 grid with 30% obstacles.
+- A* was faster in 8 of 12 tests. In low-density grids the heuristic calculation can cost more than it saves.
+
+### Path Visualization (50x50 grid)
+![Path Visualization](progree-task3/path_visualization.png)
+
+### Expanded Nodes Comparison
+![Comparison](progree-task3/comparison.png)
+
+### How to run
+```
+pip install numpy matplotlib
+python pathfinding_agent.py
+```
+
+### Files
+- `progree-task3/pathfinding_agent.py`: full code
+- `progree-task3/results.csv`: results of all tests
+- `progree-task3/path_visualization.png`: Dijkstra vs A* paths
+- `progree-task3/comparison.png`: expanded nodes chart
